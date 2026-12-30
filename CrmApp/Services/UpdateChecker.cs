@@ -2,10 +2,12 @@ using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("CrmApp.Tests")]
 
 namespace CrmApp.Services;
 
@@ -108,4 +110,3 @@ internal static bool IsUpdateAvailable(string? currentTag, string? latestTag)
 }
 
 
-[assembly: InternalsVisibleTo("CrmApp.Tests")]

@@ -1,0 +1,347 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0/win-x64",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {},
+    ".NETCoreApp,Version=v10.0/win-x64": {
+      "CrmApp/0.1.1": {
+        "dependencies": {
+          "Microsoft.Data.Sqlite": "10.0.13",
+          "SkiaSharp": "4.154.0",
+          "Svg.Skia": "5.2.3"
+        },
+        "runtime": {
+          "CrmApp.dll": {}
+        }
+      },
+      "ExCSS/4.3.1": {
+        "runtime": {
+          "lib/net8.0/ExCSS.dll": {
+            "assemblyVersion": "4.3.1.0",
+            "fileVersion": "4.3.1.0",
+            "localPath": "ExCSS.dll"
+          }
+        }
+      },
+      "HarfBuzzSharp/14.2.0": {
+        "dependencies": {
+          "HarfBuzzSharp.NativeAssets.Win32": "14.2.0"
+        },
+        "runtime": {
+          "lib/net10.0/HarfBuzzSharp.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "14.2.0.0",
+            "localPath": "HarfBuzzSharp.dll"
+          }
+        }
+      },
+      "HarfBuzzSharp.NativeAssets.Win32/14.2.0": {
+        "native": {
+          "runtimes/win-x64/native/libHarfBuzzSharp.dll": {
+            "fileVersion": "0.0.0.0",
+            "localPath": "libHarfBuzzSharp.dll"
+          },
+          "runtimes/win-x64/native/libHarfBuzzSharp.pdb": {
+            "fileVersion": "0.0.0.0",
+            "localPath": "libHarfBuzzSharp.pdb"
+          }
+        }
+      },
+      "Microsoft.Data.Sqlite/10.0.13": {
+        "dependencies": {
+          "Microsoft.Data.Sqlite.Core": "10.0.13",
+          "SQLitePCLRaw.bundle_e_sqlite3": "2.1.13",
+          "SQLitePCLRaw.core": "2.1.13"
+        }
+      },
+      "Microsoft.Data.Sqlite.Core/10.0.13": {
+        "dependencies": {
+          "SQLitePCLRaw.core": "2.1.13"
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Data.Sqlite.dll": {
+            "assemblyVersion": "10.0.13.0",
+            "fileVersion": "10.0.1326.50504",
+            "localPath": "Microsoft.Data.Sqlite.dll"
+          }
+        }
+      },
+      "ShimSkiaSharp/5.2.3": {
+        "runtime": {
+          "lib/net10.0/ShimSkiaSharp.dll": {
+            "assemblyVersion": "5.2.3.0",
+            "fileVersion": "5.2.3.0",
+            "localPath": "ShimSkiaSharp.dll"
+          }
+        }
+      },
+      "SkiaSharp/4.154.0": {
+        "dependencies": {
+          "SkiaSharp.NativeAssets.Win32": "4.154.0"
+        },
+        "runtime": {
+          "lib/net10.0/SkiaSharp.dll": {
+            "assemblyVersion": "4.154.0.0",
+            "fileVersion": "4.154.0.0",
+            "localPath": "SkiaSharp.dll"
+          }
+        }
+      },
+      "SkiaSharp.NativeAssets.Win32/4.154.0": {
+        "native": {
+          "runtimes/win-x64/native/libSkiaSharp.dll": {
+            "fileVersion": "0.0.0.0",
+            "localPath": "libSkiaSharp.dll"
+          },
+          "runtimes/win-x64/native/libSkiaSharp.pdb": {
+            "fileVersion": "0.0.0.0",
+            "localPath": "libSkiaSharp.pdb"
+          }
+        }
+      },
+      "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
+        "dependencies": {
+          "SQLitePCLRaw.lib.e_sqlite3": "2.1.13",
+          "SQLitePCLRaw.provider.e_sqlite3": "2.1.13"
+        },
+        "runtime": {
+          "lib/netstandard2.0/SQLitePCLRaw.batteries_v2.dll": {
+            "assemblyVersion": "2.1.13.3146",
+            "fileVersion": "2.1.13.3146",
+            "localPath": "SQLitePCLRaw.batteries_v2.dll"
+          }
+        }
+      },
+      "SQLitePCLRaw.core/2.1.13": {
+        "runtime": {
+          "lib/netstandard2.0/SQLitePCLRaw.core.dll": {
+            "assemblyVersion": "2.1.13.3146",
+            "fileVersion": "2.1.13.3146",
+            "localPath": "SQLitePCLRaw.core.dll"
+          }
+        }
+      },
+      "SQLitePCLRaw.lib.e_sqlite3/2.1.13": {
+        "native": {
+          "runtimes/win-x64/native/e_sqlite3.dll": {
+            "fileVersion": "3.53.3.0",
+            "localPath": "e_sqlite3.dll"
+          }
+        }
+      },
+      "SQLitePCLRaw.provider.e_sqlite3/2.1.13": {
+        "dependencies": {
+          "SQLitePCLRaw.core": "2.1.13"
+        },
+        "runtime": {
+          "lib/net6.0-windows7.0/SQLitePCLRaw.provider.e_sqlite3.dll": {
+            "assemblyVersion": "2.1.13.3146",
+            "fileVersion": "2.1.13.3146",
+            "localPath": "SQLitePCLRaw.provider.e_sqlite3.dll"
+          }
+        }
+      },
+      "Svg.Animation/5.2.3": {
+        "dependencies": {
+          "ShimSkiaSharp": "5.2.3",
+          "SkiaSharp": "4.154.0",
+          "Svg.Custom": "5.2.3",
+          "Svg.Model": "5.2.3"
+        },
+        "runtime": {
+          "lib/net10.0/Svg.Animation.dll": {
+            "assemblyVersion": "5.2.3.0",
+            "fileVersion": "5.2.3.0",
+            "localPath": "Svg.Animation.dll"
+          }
+        }
+      },
+      "Svg.Custom/5.2.3": {
+        "dependencies": {
+          "ExCSS": "4.3.1"
+        },
+        "runtime": {
+          "lib/net10.0/Svg.Custom.dll": {
+            "assemblyVersion": "5.2.3.0",
+            "fileVersion": "5.2.3.0",
+            "localPath": "Svg.Custom.dll"
+          }
+        }
+      },
+      "Svg.Model/5.2.3": {
+        "dependencies": {
+          "ShimSkiaSharp": "5.2.3",
+          "Svg.Custom": "5.2.3"
+        },
+        "runtime": {
+          "lib/net10.0/Svg.Model.dll": {
+            "assemblyVersion": "5.2.3.0",
+            "fileVersion": "5.2.3.0",
+            "localPath": "Svg.Model.dll"
+          }
+        }
+      },
+      "Svg.SceneGraph/5.2.3": {
+        "dependencies": {
+          "ShimSkiaSharp": "5.2.3",
+          "Svg.Custom": "5.2.3",
+          "Svg.Model": "5.2.3"
+        },
+        "runtime": {
+          "lib/net10.0/Svg.SceneGraph.dll": {
+            "assemblyVersion": "5.2.3.0",
+            "fileVersion": "5.2.3.0",
+            "localPath": "Svg.SceneGraph.dll"
+          }
+        }
+      },
+      "Svg.Skia/5.2.3": {
+        "dependencies": {
+          "HarfBuzzSharp": "14.2.0",
+          "HarfBuzzSharp.NativeAssets.Win32": "14.2.0",
+          "SkiaSharp": "4.154.0",
+          "Svg.Animation": "5.2.3",
+          "Svg.Custom": "5.2.3",
+          "Svg.Model": "5.2.3",
+          "Svg.SceneGraph": "5.2.3"
+        },
+        "runtime": {
+          "lib/net10.0/Svg.Skia.dll": {
+            "assemblyVersion": "5.2.3.0",
+            "fileVersion": "5.2.3.0",
+            "localPath": "Svg.Skia.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CrmApp/0.1.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ExCSS/4.3.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-A8UtcghHQlWxPJhJF5bsfEYO7068JHGTuJ7tzyyMjd5fE/N/xY1cVOUhzuLLFwMOCJVnM4mqSQc93W9fGfZ1kA==",
+      "path": "excss/4.3.1",
+      "hashPath": "excss.4.3.1.nupkg.sha512"
+    },
+    "HarfBuzzSharp/14.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-B9zczdZELTKyJoNZXJLTgq+Ho2Z6H8oFcFbelvmHixkA8/2sH9acE589KvOa951g1aN262pOU5ThhZxw33bGSg==",
+      "path": "harfbuzzsharp/14.2.0",
+      "hashPath": "harfbuzzsharp.14.2.0.nupkg.sha512"
+    },
+    "HarfBuzzSharp.NativeAssets.Win32/14.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NCqaG3bJDl66JdmHeyOpRUf4eiGVwu8OSxGv6ukofBiukVyUpWj01btr/telMQLQ+XuQ83iDpi6NRDFoRIcojA==",
+      "path": "harfbuzzsharp.nativeassets.win32/14.2.0",
+      "hashPath": "harfbuzzsharp.nativeassets.win32.14.2.0.nupkg.sha512"
+    },
+    "Microsoft.Data.Sqlite/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-w37nz3WFmDtRfXxWEwIXX2OgqDRiwhD1JGbFwfpFCF8GkCrV/yO6Y2JF5058J2RGoI2sCcdn02wrk0yEcekWcw==",
+      "path": "microsoft.data.sqlite/10.0.13",
+      "hashPath": "microsoft.data.sqlite.10.0.13.nupkg.sha512"
+    },
+    "Microsoft.Data.Sqlite.Core/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Gge8XsSCOwcbkbdmt2UDAe6kIv9Q0vA6yb3wsTStjjexaMFLTWfc/1gH4kbhJ+zWiXRTRA4lG2sOQNVfir204w==",
+      "path": "microsoft.data.sqlite.core/10.0.13",
+      "hashPath": "microsoft.data.sqlite.core.10.0.13.nupkg.sha512"
+    },
+    "ShimSkiaSharp/5.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-BBmIvh70WduWEF8C9HeU12LmHkg6+h2SRwJzey/tmztRk4ttAxhyu9eAD/jlsNGlqquYpoCQyyTx+QynavyfVA==",
+      "path": "shimskiasharp/5.2.3",
+      "hashPath": "shimskiasharp.5.2.3.nupkg.sha512"
+    },
+    "SkiaSharp/4.154.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-R3BuszJ3tUFmni37nZIRawXL0yx+XHyx7xi1716/0TybuEQFhnBx48Ig3rFpeVFQVytpGpJZZ+NLW9d9UPG7EA==",
+      "path": "skiasharp/4.154.0",
+      "hashPath": "skiasharp.4.154.0.nupkg.sha512"
+    },
+    "SkiaSharp.NativeAssets.Win32/4.154.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-GXgoY77GCXdPcveNAmy8o3gVit8sp6YtnI88h5camLPfihjulwJUajZXKhgVuZ8RhuwSTgfyt/00Dx8HRUSeAA==",
+      "path": "skiasharp.nativeassets.win32/4.154.0",
+      "hashPath": "skiasharp.nativeassets.win32.4.154.0.nupkg.sha512"
+    },
+    "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NlDixlC7uHmo+ojXRgkNvN0tQtVGpLDZ3x2OpgNj+G07VHh5cXSszFDrAiC4BpUiPwkcaeuQkMV9WQ123xVtmQ==",
+      "path": "sqlitepclraw.bundle_e_sqlite3/2.1.13",
+      "hashPath": "sqlitepclraw.bundle_e_sqlite3.2.1.13.nupkg.sha512"
+    },
+    "SQLitePCLRaw.core/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-2joofoinuHBFs0nMX3nKuXgxpXryRkCOdM2Ua6HBqQLLy6IW+5f28ZI+HAvMyF8vG7XfNz/lwfBfE6V4juru8Q==",
+      "path": "sqlitepclraw.core/2.1.13",
+      "hashPath": "sqlitepclraw.core.2.1.13.nupkg.sha512"
+    },
+    "SQLitePCLRaw.lib.e_sqlite3/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-D2UAuiGxFYBqeRXjjjGgvJ5UQifzn6wefmSqeKU7XcNGKLbJRP6X7kcPZ6opOBJGdCIlgbSxTvDpBbLvsN594A==",
+      "path": "sqlitepclraw.lib.e_sqlite3/2.1.13",
+      "hashPath": "sqlitepclraw.lib.e_sqlite3.2.1.13.nupkg.sha512"
+    },
+    "SQLitePCLRaw.provider.e_sqlite3/2.1.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZU60dSqoSNRe49KcQDUmOVgdRtjITOssVXFtiISs+zJXDI4D2Sndwpn2NOtzDQNPu0ZAvpoLPQ+GLKv6iEZn8Q==",
+      "path": "sqlitepclraw.provider.e_sqlite3/2.1.13",
+      "hashPath": "sqlitepclraw.provider.e_sqlite3.2.1.13.nupkg.sha512"
+    },
+    "Svg.Animation/5.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-mlbLFKzSVL2wMvDxnlMKLbdbbCbZBjDwSgmCZ7dHE4l0DtVUX5kHixngZlUP8AuBoikzqsXZt4+IXJhbeJjAdA==",
+      "path": "svg.animation/5.2.3",
+      "hashPath": "svg.animation.5.2.3.nupkg.sha512"
+    },
+    "Svg.Custom/5.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-epicuKTb55l7Y6c3f9pdP0RkoifVieS9sWvA9HsppTfYyV7RFZg89+fUA9TTPcuccqi0GUGwiPEi+9b881zlDw==",
+      "path": "svg.custom/5.2.3",
+      "hashPath": "svg.custom.5.2.3.nupkg.sha512"
+    },
+    "Svg.Model/5.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-iZInP4/48rIkpFxVJNMmxDDjIBaUcGOHrzancQ3cmneHXrtH4MYkm6bzggL9hCiS2dxfLhk3JCiERoGf8j0MlA==",
+      "path": "svg.model/5.2.3",
+      "hashPath": "svg.model.5.2.3.nupkg.sha512"
+    },
+    "Svg.SceneGraph/5.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-t9HrB1n499YCvziq+sdapDjMvgY7iSzyldEDalWnoZCP3cncu92gEktBqzhUgo8A+r9mfow2TNf0u5jgV5FvlQ==",
+      "path": "svg.scenegraph/5.2.3",
+      "hashPath": "svg.scenegraph.5.2.3.nupkg.sha512"
+    },
+    "Svg.Skia/5.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-slGSy5Aje/30Ou2a5aezbGGWLZspBIBYlEzqgtaIVex4FUYAR3mxaYrvMZj1tHy+ESDFCGY7+2FjF6UzqGUZew==",
+      "path": "svg.skia/5.2.3",
+      "hashPath": "svg.skia.5.2.3.nupkg.sha512"
+    }
+  }
+}
