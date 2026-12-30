@@ -1,0 +1,33 @@
+name: Release CrmApp
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run tests
+        run: dotnet test .\CrmApp.Tests\CrmApp.Tests.csproj -c Release
+
+      - name: Publish CrmApp
+        run: dotnet publish .\CrmApp\CrmApp.csproj -c Release -r win-x64 --self-contained false -o .\publish
+
+      - name: Zip release
+        shell: pwsh
+        run: Compress-Archive -Path .\publish\* -DestinationPath .\CrmApp-win-x64.zip -Force
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CrmApp-win-x64.zip
