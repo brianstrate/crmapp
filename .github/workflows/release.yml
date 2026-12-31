@@ -25,7 +25,7 @@ jobs:
       - name: Publish CrmApp
         shell: pwsh
         run: |
-          $ver = "${{ github.ref_name }}".TrimStart('v', 'V').Split('+', '-')[0]
+          $ver = ("${{ github.ref_name }}".TrimStart('v', 'V') -split '[+-]')[0]
           if ([string]::IsNullOrWhiteSpace($ver)) { $ver = "0.0.0" }
           dotnet publish .\CrmApp\CrmApp.csproj -c Release -r win-x64 --self-contained false -o .\publish `
             -p:Version=$ver -p:InformationalVersion=$ver
@@ -33,7 +33,7 @@ jobs:
       - name: Build installer (Inno Setup)
         shell: pwsh
         run: |
-          $ver = "${{ github.ref_name }}".TrimStart('v', 'V').Split('+', '-')[0]
+          $ver = ("${{ github.ref_name }}".TrimStart('v', 'V') -split '[+-]')[0]
           if ([string]::IsNullOrWhiteSpace($ver)) { $ver = "0.0.0" }
           iscc "/DMyAppVersion=$ver" .\installer\CrmApp.iss
 
