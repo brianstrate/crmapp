@@ -16,7 +16,8 @@ public sealed record UpdateCheckResult(
     string CurrentVersion,
     string LatestVersion,
     string ReleasePageUrl,
-    string? DownloadUrl);
+    string? DownloadUrl,
+    bool IsInstaller = false);
 
 public sealed class UpdateChecker
 {
@@ -48,23 +49,33 @@ public sealed class UpdateChecker
         var tag = root.TryGetProperty("tag_name", out var tagProp) ? tagProp.GetString() ?? "" : "";
         var pageUrl = root.TryGetProperty("html_url", out var urlProp) ? urlProp.GetString() ?? "" : "";
 
-        string? downloadUrl = null;
+        string? installerUrl = null;
+        string? zipUrl = null;
+
         if (root.TryGetProperty("assets", out var assets) && assets.ValueKind == JsonValueKind.Array)
         {
             foreach (var asset in assets.EnumerateArray())
             {
-                if (asset.TryGetProperty("browser_download_url", out var dlProp))
+                if (!asset.TryGetProperty("browser_download_url", out var dlProp))
+                    continue;
+
+                var candidate = dlProp.GetString();
+                if (string.IsNullOrWhiteSpace(candidate))
+                    continue;
+
+                if (IsInstallerAsset(candidate))
                 {
-                    var candidate = dlProp.GetString();
-                    if (!string.IsNullOrWhiteSpace(candidate) &&
-                        candidate.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
-                    {
-                        downloadUrl = candidate;
-                        break;
-                    }
+                    installerUrl ??= candidate;
+                }
+                else if (candidate.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+                {
+                    zipUrl ??= candidate;
                 }
             }
         }
+
+        var downloadUrl = installerUrl ?? zipUrl;
+        var isInstaller = installerUrl is not null;
 
         var latest = ParseVersion(tag);
         var hasUpdate = latest is not null && current is not null && latest > current;
@@ -74,7 +85,17 @@ public sealed class UpdateChecker
             CurrentVersion: current?.ToString() ?? "0.0.0",
             LatestVersion: latest?.ToString() ?? tag.TrimStart('v'),
             ReleasePageUrl: pageUrl,
-            DownloadUrl: downloadUrl);
+            DownloadUrl: downloadUrl,
+            IsInstaller: isInstaller);
+    }
+
+    internal static bool IsInstallerAsset(string urlOrFileName)
+    {
+        if (!urlOrFileName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        var lower = urlOrFileName.ToLowerInvariant();
+        return lower.Contains("setup") || lower.Contains("installer");
     }
 
     private static Version? GetCurrentVersion()
@@ -91,22 +112,18 @@ public sealed class UpdateChecker
     }
 
     internal static Version? ParseVersion(string? tag)
-{
-    if (string.IsNullOrWhiteSpace(tag))
-        return null;
+    {
+        if (string.IsNullOrWhiteSpace(tag))
+            return null;
 
-    var clean = tag.Trim().TrimStart('v', 'V').Split('+', '-')[0];
-    return Version.TryParse(clean, out var v) ? v : null;
+        var clean = tag.Trim().TrimStart('v', 'V').Split('+', '-')[0];
+        return Version.TryParse(clean, out var v) ? v : null;
+    }
+
+    internal static bool IsUpdateAvailable(string? currentTag, string? latestTag)
+    {
+        var current = ParseVersion(currentTag);
+        var latest = ParseVersion(latestTag);
+        return latest is not null && current is not null && latest > current;
+    }
 }
-
-internal static bool IsUpdateAvailable(string? currentTag, string? latestTag)
-{
-    var current = ParseVersion(currentTag);
-    var latest = ParseVersion(latestTag);
-    return latest is not null && current is not null && latest > current;
-}
-
-    
-}
-
-

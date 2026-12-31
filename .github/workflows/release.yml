@@ -23,13 +23,27 @@ jobs:
         run: dotnet test .\CrmApp.Tests\CrmApp.Tests.csproj -c Release
 
       - name: Publish CrmApp
-        run: dotnet publish .\CrmApp\CrmApp.csproj -c Release -r win-x64 --self-contained false -o .\publish
+        shell: pwsh
+        run: |
+          $ver = "${{ github.ref_name }}".TrimStart('v', 'V').Split('+', '-')[0]
+          if ([string]::IsNullOrWhiteSpace($ver)) { $ver = "0.0.0" }
+          dotnet publish .\CrmApp\CrmApp.csproj -c Release -r win-x64 --self-contained false -o .\publish `
+            -p:Version=$ver -p:InformationalVersion=$ver
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $ver = "${{ github.ref_name }}".TrimStart('v', 'V').Split('+', '-')[0]
+          if ([string]::IsNullOrWhiteSpace($ver)) { $ver = "0.0.0" }
+          iscc "/DMyAppVersion=$ver" .\installer\CrmApp.iss
 
       - name: Zip release
         shell: pwsh
         run: Compress-Archive -Path .\publish\* -DestinationPath .\CrmApp-win-x64.zip -Force
 
-      - name: Upload release asset
+      - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
-          files: CrmApp-win-x64.zip
+          files: |
+            CrmApp-win-x64.zip
+            .\installer-out\CrmApp-Setup-win-x64.exe

@@ -10,6 +10,7 @@
         </Grid.RowDefinitions>
 
         <!-- Topbar -->
+        <!-- Topbar -->
         <ToolBar Grid.Row="0" Padding="4" Margin="0,0,0,8">
             <Button Content="Ny organisation" Click="NewOrganization_Click" Padding="10,4"/>
             <Button Content="Slet org." Click="DeleteOrganization_Click" Padding="10,4"/>
@@ -17,6 +18,9 @@
             <Button Content="Gem alt" Click="SaveAll_Click" Padding="12,4" FontWeight="SemiBold"/>
             <Separator/>
             <Button Content="Backup database" Click="BackupDatabase_Click" Padding="10,4"/>
+            <Button Content="Gendan database" Click="RestoreDatabase_Click" Padding="10,4"/>
+            <Separator/>
+            <Button Content="Tjek for opdateringer" Click="CheckUpdates_Click" Padding="10,4"/>
         </ToolBar>
 
         <!-- Hovedindhold -->
@@ -164,79 +168,83 @@
 
                 <!-- Fane 3: Events & Ansøgninger -->
                 <TabItem Header="Events &amp; Ansøgninger">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+            <Button Content="+ Event" Click="AddEvent_Click" Padding="8,3" Margin="0,0,6,0"/>
+            <Button Content="Rediger" Click="EditEvent_Click" Padding="8,3" Margin="0,0,6,0"/>
+            <Button Content="Slet event" Click="DeleteEvent_Click" Padding="8,3"/>
+        </StackPanel>
+
+        <DataGrid x:Name="EventsGrid" Grid.Row="1" AutoGenerateColumns="False"
+                  IsReadOnly="True" SelectionChanged="EventsGrid_SelectionChanged"
+                  MouseDoubleClick="EventsGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Event" Binding="{Binding Title}" Width="*"/>
+                <DataGridTextColumn Header="Opfølgning" Binding="{Binding FollowUpDate}" Width="105"/>
+                <DataGridTextColumn Header="Ansøgt" Binding="{Binding AppliedDate}" Width="105"/>
+                <DataGridTextColumn Header="Ansøgt kr." Binding="{Binding AppliedAmount, StringFormat=N2}" Width="105"/>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="95"/>
+                <DataGridTextColumn Header="Bevilget kr." Binding="{Binding GrantedAmount, StringFormat=N2}" Width="105"/>
+                <DataGridTextColumn Header="Udbetalt kr." Binding="{Binding PaidAmount, StringFormat=N2}" Width="105"/>
+                <DataGridTextColumn Header="Frist" Binding="{Binding ApplicationDeadline}" Width="105"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</TabItem>
+                <!-- Fane 4: Fælles Kalender -->
+                <TabItem Header="Fælles Kalender">
                     <Grid Margin="10">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="180"/>
-                            <RowDefinition Height="10"/>
+                            <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
-                            <Button Content="+ Event" Click="AddEvent_Click" Padding="8,3" Margin="0,0,6,0"/>
-                            <Button Content="Slet event" Click="DeleteEvent_Click" Padding="8,3"/>
-                        </StackPanel>
+                        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                <Button Content="◄" Width="34" Height="30" Click="PrevMonth_Click"/>
+                                <Button Content="I dag" Padding="12,0" Height="30" Margin="6,0" Click="TodayMonth_Click"/>
+                                <Button Content="►" Width="34" Height="30" Click="NextMonth_Click"/>
+                                <TextBlock x:Name="CalendarMonthTitle"
+                                           FontSize="18"
+                                           FontWeight="SemiBold"
+                                           VerticalAlignment="Center"
+                                           Margin="16,0,0,0"/>
+                            </StackPanel>
 
-                        <DataGrid x:Name="EventsGrid" Grid.Row="1" AutoGenerateColumns="False"
-                                  IsReadOnly="True" SelectionChanged="EventsGrid_SelectionChanged">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="Event" Binding="{Binding Title}" Width="*"/>
-                                <DataGridTextColumn Header="Opfølgning" Binding="{Binding FollowUpDate}" Width="105"/>
-                                <DataGridTextColumn Header="Ansøgt" Binding="{Binding AppliedDate}" Width="105"/>
-                                <DataGridTextColumn Header="Ansøgt kr." Binding="{Binding AppliedAmount, StringFormat=N2}" Width="105"/>
-                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="95"/>
-                                <DataGridTextColumn Header="Bevilget kr." Binding="{Binding GrantedAmount, StringFormat=N2}" Width="105"/>
-                                <DataGridTextColumn Header="Udbetalt kr." Binding="{Binding PaidAmount, StringFormat=N2}" Width="105"/>
-                                <DataGridTextColumn Header="Frist" Binding="{Binding ApplicationDeadline}" Width="105"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Border Background="#1565C0" CornerRadius="4" Padding="8,3" Margin="4,0">
+                                    <TextBlock Text="Opfølgning" Foreground="White" FontSize="12"/>
+                                </Border>
+                                <Border Background="#2E7D32" CornerRadius="4" Padding="8,3" Margin="4,0">
+                                    <TextBlock Text="Ansøgt" Foreground="White" FontSize="12"/>
+                                </Border>
+                                <Border Background="#C62828" CornerRadius="4" Padding="8,3" Margin="4,0">
+                                    <TextBlock Text="Ansøgningsfrist" Foreground="White" FontSize="12"/>
+                                </Border>
+                            </StackPanel>
+                        </DockPanel>
 
-                        <ScrollViewer Grid.Row="3" Padding="4">
-                            <Grid x:Name="EventEditorGrid">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="140"/>
-                                    <ColumnDefinition Width="210"/>
-                                    <ColumnDefinition Width="140"/>
-                                    <ColumnDefinition Width="210"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
+                        <UniformGrid Grid.Row="1" Columns="7" Margin="0,0,0,4">
+                            <TextBlock Text="Man" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="#555"/>
+                            <TextBlock Text="Tir" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="#555"/>
+                            <TextBlock Text="Ons" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="#555"/>
+                            <TextBlock Text="Tor" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="#555"/>
+                            <TextBlock Text="Fre" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="#555"/>
+                            <TextBlock Text="Lør" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="#555"/>
+                            <TextBlock Text="Søn" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="#555"/>
+                        </UniformGrid>
 
-                                <Label Grid.Row="0" Grid.Column="0" Content="Titel:"/>
-                                <TextBox x:Name="EventTitleBox" Grid.Row="0" Grid.Column="1" Margin="0,0,8,6" Padding="4"/>
-
-                                <Label Grid.Row="0" Grid.Column="2" Content="Status:"/>
-                                <ComboBox x:Name="EventStatusBox" Grid.Row="0" Grid.Column="3" Margin="0,0,0,6" Padding="4"/>
-
-                                <Label Grid.Row="1" Grid.Column="0" Content="Opfølgningsdato:"/>
-                                <DatePicker x:Name="EventFollowUpPicker" Grid.Row="1" Grid.Column="1" Margin="0,0,8,6"/>
-
-                                <Label Grid.Row="1" Grid.Column="2" Content="Ansøgt dato:"/>
-                                <DatePicker x:Name="EventAppliedDatePicker" Grid.Row="1" Grid.Column="3" Margin="0,0,0,6"/>
-
-                                <Label Grid.Row="2" Grid.Column="0" Content="Ansøgt beløb kr.:"/>
-                                <TextBox x:Name="EventAppliedAmountBox" Grid.Row="2" Grid.Column="1" Margin="0,0,8,6" Padding="4"/>
-
-                                <Label Grid.Row="2" Grid.Column="2" Content="Ansøgningsfrist:"/>
-                                <DatePicker x:Name="EventDeadlinePicker" Grid.Row="2" Grid.Column="3" Margin="0,0,0,6"/>
-
-                                <Label Grid.Row="3" Grid.Column="0" Content="Bevilget kr.:"/>
-                                <TextBox x:Name="EventGrantedAmountBox" Grid.Row="3" Grid.Column="1" Margin="0,0,8,6" Padding="4"/>
-
-                                <Label Grid.Row="3" Grid.Column="2" Content="Udbetalt kr.:"/>
-                                <TextBox x:Name="EventPaidAmountBox" Grid.Row="3" Grid.Column="3" Margin="0,0,0,6" Padding="4"/>
-
-                                <Label Grid.Row="4" Grid.Column="0" Content="Ansøgningsudkast:"/>
-                                <TextBox x:Name="EventDraftBox" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3"
-                                         Height="120" TextWrapping="Wrap" AcceptsReturn="True"
-                                         VerticalScrollBarVisibility="Auto" Padding="5"/>
-                            </Grid>
-                        </ScrollViewer>
+                        <UniformGrid x:Name="MonthCalendarGrid"
+                                     Grid.Row="2"
+                                     Rows="6"
+                                     Columns="7"
+                                     Background="#E0E0E0"/>
                     </Grid>
                 </TabItem>
             </TabControl>

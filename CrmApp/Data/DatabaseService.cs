@@ -361,6 +361,40 @@ public void DeleteContact(long contactId)
     cmd.ExecuteNonQuery();
 }
 
+public void RestoreDatabase(string backupFilePath)
+{
+    if (!File.Exists(backupFilePath))
+        throw new FileNotFoundException("Backup-filen blev ikke fundet.", backupFilePath);
+
+    var dbPath = DatabasePath;
+    var dbDir = Path.GetDirectoryName(dbPath)!;
+    Directory.CreateDirectory(dbDir);
+
+    // Sikkerhedskopi før gendannelse
+    var preRestoreBackup = Path.Combine(
+        dbDir,
+        "Backups",
+        $"pre_restore_{DateTime.Now:yyyyMMdd_HHmmss}.db");
+    Directory.CreateDirectory(Path.GetDirectoryName(preRestoreBackup)!);
+
+    Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+
+    if (File.Exists(dbPath))
+        File.Copy(dbPath, preRestoreBackup, overwrite: true);
+
+    File.Copy(backupFilePath, dbPath, overwrite: true);
+
+    // Fjern eventuelle gamle WAL/SHM-filer så SQLite starter rent
+    foreach (var suffix in new[] { "-wal", "-shm" })
+    {
+        var sidecar = dbPath + suffix;
+        if (File.Exists(sidecar))
+            File.Delete(sidecar);
+    }
+
+    Initialize();
+}
+
 public long SaveEvent(long orgId, GrantEvent ev)
 {
     using var conn = new SqliteConnection(_connectionString);
